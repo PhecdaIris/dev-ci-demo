@@ -1,3 +1,5 @@
+import os
+
 def clamp(value: float, low: float, high: float) -> float:
     if low > high:
         raise ValueError("low must be <= high")
