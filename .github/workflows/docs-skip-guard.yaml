@@ -1,0 +1,22 @@
+name: Docs-Only Skip Guard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "docs/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "docs/**"
+
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record docs-only run
+        run: |
+          echo "Documentation-only change detected; heavy test/coverage build is skipped." >> "$GITHUB_STEP_SUMMARY"
